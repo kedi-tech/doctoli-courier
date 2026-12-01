@@ -1,0 +1,6 @@
+#!/bin/sh
+# Runs on the server, from the repo folder. $1 = the server's public IP.
+set -e
+echo "API_URL=http://$1:3000" > .env
+docker compose -p doctoli-courier up -d --build --remove-orphans
+docker image prune -f >/dev/null

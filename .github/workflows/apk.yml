@@ -1,0 +1,25 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      - name: Point the APK at the server
+        working-directory: apps/courier
+        run: sed -i "s#http://SERVER_IP:3000#http://${{ secrets.SERVER_IP }}:3000#" eas.json
+      - name: Start the build (the APK link appears on expo.dev)
+        working-directory: apps/courier
+        run: eas build --platform android --profile apk --non-interactive --no-wait

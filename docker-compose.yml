@@ -1,0 +1,9 @@
+services:
+  web:
+    build:
+      context: .
+      args:
+        EXPO_PUBLIC_API_URL: ${API_URL:?API_URL is not set}
+    restart: unless-stopped
+    ports:
+      - "3007:80"

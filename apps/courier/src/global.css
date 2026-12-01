@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/**
+ * DÔCTÔLI Pharmacy — design/d_ct_li_pharmacy/DESIGN.md.
+ *
+ * Medical Green is the primary: it is the brand and the "go" state, and it is
+ * what a pharmacist's eye lands on when the next action is safe to take. Deep
+ * Healthcare Blue is the structural colour — navigation, headings, the deep
+ * end of the typographic hierarchy — which is why the two are not
+ * interchangeable here even though both read as "the brand".
+ *
+ * Surfaces are crisp whites over cool greys, separating functional zones
+ * without drawing heavy lines: the counter tablet is read standing up under
+ * fluorescent light, which is a harsher read than a phone at arm's length.
+ */
+
+@layer base {
+  :root {
+    /* Level 0, the canvas. */
+    --background: 225 100% 99%;
+    --foreground: 212 63% 12%;
+
+    /* Level 1: a white plane on the canvas, held by a 1px outline. */
+    --card: 0 0% 100%;
+    --card-foreground: 212 63% 12%;
+
+    /* Medical Green. */
+    --primary: 160 100% 21%;
+    --primary-foreground: 0 0% 100%;
+    /* The lifted green of an active row or a hovered control. */
+    --primary-bright: 160 84% 39%;
+    --primary-container: 157 100% 90%;
+    --primary-container-foreground: 162 100% 13%;
+
+    /* Deep Healthcare Blue: navigation, section headers, structure. */
+    --secondary: 220 100% 96%;
+    --secondary-foreground: 212 63% 12%;
+    --structure: 214 100% 38%;
+    --structure-foreground: 0 0% 100%;
+    --structure-container: 220 100% 92%;
+    --structure-container-foreground: 214 100% 24%;
+
+    --muted: 220 100% 97%;
+    --muted-foreground: 155 10% 39%;
+
+    --accent: 214 100% 94%;
+    --accent-foreground: 214 100% 24%;
+
+    /* Status, to global medical convention: amber warns, red stops, blue
+       informs, green clears. Never used for decoration. */
+    --destructive: 0 75% 42%;
+    --destructive-foreground: 0 0% 100%;
+    --destructive-container: 6 100% 92%;
+    --destructive-container-foreground: 357 100% 29%;
+
+    --success: 160 100% 21%;
+    --success-foreground: 0 0% 100%;
+    --success-container: 157 100% 90%;
+    --success-container-foreground: 162 100% 13%;
+
+    --warning: 33 100% 27%;
+    --warning-foreground: 0 0% 100%;
+    --warning-container: 37 100% 86%;
+    --warning-container-foreground: 34 100% 21%;
+
+    --border: 213 40% 88%;
+    --input: 213 40% 88%;
+    --ring: 160 100% 21%;
+
+    /* "Soft but structured": 4px on controls, 8px on containers. `--radius`
+       is the container step; the button scale derives down from it. */
+    --radius: 8px;
+  }
+
+  .dark:root {
+    --background: 212 40% 8%;
+    --foreground: 220 100% 96%;
+
+    --card: 212 34% 12%;
+    --card-foreground: 220 100% 96%;
+
+    --primary: 157 70% 59%;
+    --primary-foreground: 162 100% 7%;
+    --primary-bright: 157 84% 68%;
+    --primary-container: 162 100% 16%;
+    --primary-container-foreground: 157 100% 90%;
+
+    --secondary: 214 22% 20%;
+    --secondary-foreground: 220 100% 96%;
+    --structure: 218 100% 79%;
+    --structure-foreground: 214 100% 13%;
+    --structure-container: 214 100% 24%;
+    --structure-container-foreground: 220 100% 92%;
+
+    --muted: 214 22% 18%;
+    --muted-foreground: 213 20% 70%;
+
+    --accent: 214 45% 22%;
+    --accent-foreground: 218 100% 85%;
+
+    --destructive: 6 100% 84%;
+    --destructive-foreground: 357 100% 18%;
+    --destructive-container: 357 100% 29%;
+    --destructive-container-foreground: 6 100% 92%;
+
+    --success: 157 70% 59%;
+    --success-foreground: 162 100% 7%;
+    --success-container: 162 100% 16%;
+    --success-container-foreground: 157 100% 90%;
+
+    --warning: 37 100% 68%;
+    --warning-foreground: 34 100% 12%;
+    --warning-container: 34 100% 21%;
+    --warning-container-foreground: 37 100% 86%;
+
+    --border: 214 20% 24%;
+    --input: 214 20% 24%;
+    --ring: 157 70% 59%;
+  }
+}
