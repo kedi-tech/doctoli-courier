@@ -5,7 +5,7 @@ Phone app (Expo): web version on the server, Android APK through EAS.
 | | |
 |---|---|
 | Open | `http://SERVER_IP:3007` |
-| Backend | `https://doctoli.kedi-tech.com` (repo `doctoli-backend`) |
+| Backend | `http://SERVER_IP:3000`, or the organisation variable `API_URL` if set (repo `doctoli-backend`) |
 | Deploy | every push to `main` (Actions › Deploy) |
 | APK | Actions › Build Android APK › Run workflow (needs the `EXPO_TOKEN` secret) |
 
