@@ -19,7 +19,7 @@ jobs:
           token: ${{ secrets.EXPO_TOKEN }}
       - name: Point the APK at the server
         working-directory: apps/courier
-        run: sed -i "s#http://SERVER_IP:3000#${{ vars.API_URL || format('http://{0}:3000', secrets.SERVER_IP) }}#" eas.json
+        run: sed -i "s#http://SERVER_IP:[0-9]*#${{ vars.API_URL || format('http://{0}:3008', secrets.SERVER_IP) }}#" eas.json
       - name: Start the build (the APK link appears on expo.dev)
         working-directory: apps/courier
         run: eas build --platform android --profile apk --non-interactive --no-wait
